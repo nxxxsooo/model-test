@@ -30,29 +30,16 @@ jobs:
           ISSUE_BODY_FILE=/tmp/issue-body.md python3 .github/scripts/auto-sample.py
       - name: screenshot preview
         if: steps.stage.outcome == 'success'
+        env:
+          SAMPLE_ID: ${{ steps.stage.outputs.sample_id }}
+          IMAGEMAGICK_BIN: convert
         run: |
-          sudo apt-get install -y libwebp-dev > /dev/null 2>&1 || true
-          pip install pillow playwright
-          python3 -m playwright install chromium
+          google-chrome --version
+          command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
           python3 -m http.server 8777 --bind 127.0.0.1 &
-          SERVER_PID=$!
-          sleep 2
-          python3 - <<'EOF'
-          import os, subprocess
-          from PIL import Image
-          sid = "${{ steps.stage.outputs.sample_id }}"
-          test = "${{ steps.stage.outputs.test_id }}"
-          slug = "${{ steps.stage.outputs.slug }}"
-          png = "/tmp/%s.png" % sid
-          subprocess.run(["python3", "-m", "playwright", "screenshot",
-                          "--viewport-size=1200,800", "--wait-for-timeout=2500",
-                          "http://127.0.0.1:8777/results/%s/%s/index.html" % (test, slug),
-                          png], check=True)
-          Image.open(png).convert("RGB").save(
-              "assets/previews/%s.webp" % sid, "WEBP", quality=86, method=6)
-          print("preview ok")
-          EOF
-          kill $SERVER_PID
+          trap 'kill "$!"' EXIT
+          curl --silent --show-error --fail --retry 10 --retry-connrefused http://127.0.0.1:8777/ -o /dev/null
+          node tools/make-previews.mjs --sample "$SAMPLE_ID"
       - name: open PR
         if: steps.stage.outcome == 'success'
         env:
