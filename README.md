@@ -48,7 +48,7 @@ results/<题目>/<模型>/   作品文件本体
 
 封面是原始作品在 1200×800 浏览器视口下的静态截图，并不代表动画的全部效果。点击「运行作品」才挂载 `sandbox="allow-scripts"` iframe；「停止预览」、切换题目、切换筛选及关闭对比会卸载相关 iframe。首页不运行任何作品。首页两张题目卡片用 `loading="eager"`（首屏），样例列表用 `loading="lazy"`。
 
-新增封面时，跑 `tools/make-previews.mjs`（需先在仓库根目录起本地服务，依赖 Playwright chromium 与 ImageMagick），它会逐个打开有 `src` 的样例截图、转 sRGB WebP 并补齐 `data/previews.js` 映射；`--all` 全量重截。作品更新后应同步更新封面；没有封面的样例仍可正常运行。CI（`.github/workflows/covers.yml`）会校验每个有 `src` 的样例都有映射和文件。
+新增封面时，先在仓库根目录运行 `python3 -m http.server 8777 --bind 127.0.0.1`，再运行 `node tools/make-previews.mjs`。脚本用已安装的 Google Chrome（临时用户目录）截图，再用 ImageMagick 转成 sRGB WebP，补齐 `data/previews.js` 映射。`--all` 全量重截，`--sample ID` 重截单个样例。可用 `CHROME_BIN` 或 `IMAGEMAGICK_BIN` 指定可执行文件。作品更新后应同步更新封面；没有封面的样例仍可正常运行。CI 会校验封面映射和文件，并实际生成一张封面。
 
 本地预览：在仓库内运行 `python3 -m http.server 8777`，打开 `http://localhost:8777`。主要入口为 `#/`、`#/t/<题目ID>`、`#submit`；保留 `#tests` 锚点。
 

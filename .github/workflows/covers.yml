@@ -33,3 +33,16 @@ jobs:
             }
             process.exit(bad);
           '
+      - name: Capture a preview with installed Google Chrome
+        env:
+          IMAGEMAGICK_BIN: convert
+        run: |
+          google-chrome --version
+          command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
+          python3 -m http.server 8777 --bind 127.0.0.1 &
+          trap 'kill "$!"' EXIT
+          curl --silent --show-error --fail --retry 10 --retry-connrefused http://127.0.0.1:8777/ -o /dev/null
+          preview=assets/previews/sol-high-pelican.webp
+          rm "$preview"
+          node tools/make-previews.mjs --sample s-pb-sol-high
+          test "$(identify -format '%m %wx%h' "$preview")" = "WEBP 1200x800"
