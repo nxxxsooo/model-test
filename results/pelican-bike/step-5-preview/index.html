@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鹈鹕骑行 · 万米高空机翼版 · 2D 动画</title>
+<style>
+  :root{color-scheme:dark}
+  html,body{margin:0;height:100%}
+  body{
+    background:radial-gradient(1300px 780px at 50% 16%,#18293c 0%,#0c151f 62%,#070c13 100%);
+    color:#dbe6f0;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:14px;padding:22px;
+  }
+  .frame{width:min(1240px,100%);aspect-ratio:16/9;border-radius:18px;overflow:hidden;
+    box-shadow:0 26px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07);background:#a7dbf5}
+  svg{display:block;width:100%;height:100%}
+  .cap{max-width:900px;text-align:center;line-height:1.65}
+  .cap h1{margin:0 0 4px;font-size:16px;font-weight:600;letter-spacing:.4px;color:#eaf2f9}
+  .cap p{margin:0;font-size:12.5px;color:#8ea3b5}
+  /* ---------- ambient motion ---------- */
+  .fx{transform-box:fill-box}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-2080px)}}
+  .drift{animation:drift linear infinite}
+  .d1{animation-duration:74s;animation-delay:-12s}
+  .d2{animation-duration:58s;animation-delay:-40s}
+  .d3{animation-duration:96s;animation-delay:-66s}
+  .d4{animation-duration:40s;animation-delay:-19s}
+  .d5{animation-duration:29s;animation-delay:-8s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .rays{transform-box:fill-box;transform-origin:50% 50%;animation:spin 90s linear infinite}
+  .prop{transform-box:fill-box;transform-origin:50% 50%;animation:spin .22s linear infinite}
+  .prop2{transform-box:fill-box;transform-origin:50% 50%;animation:spin .16s linear infinite}
+  @keyframes flapA{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-8deg)}}
+  @keyframes flapB{0%,100%{transform:rotate(0deg)}50%{transform:rotate(8deg)}}
+  .wAft{transform-box:fill-box;transform-origin:97% 76%;animation:flapA 2.6s ease-in-out infinite}
+  .wFwd{transform-box:fill-box;transform-origin:1% 62%;animation:flapB 2.6s ease-in-out infinite}
+  @keyframes neckB{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.4deg)}}
+  .neck{transform-box:fill-box;transform-origin:9% 85%;animation:neckB 2.6s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.3deg)}}
+  .bear{transform-box:fill-box;transform-origin:40% 97%;animation:sway 2.6s ease-in-out infinite}
+  .qin{transform-box:fill-box;transform-origin:12% 60%;animation:sway 2.6s ease-in-out infinite;animation-delay:-.06s}
+  @keyframes nav{0%,42%{opacity:1}52%,100%{opacity:.12}}
+  .nav{animation:nav 1.5s steps(1,end) infinite}
+  .strobe{animation:nav 2.3s steps(1,end) infinite}
+  @keyframes flick{0%,46%{opacity:1}54%,100%{opacity:0}}
+  .bw{animation:flick 1.15s steps(1,end) infinite}
+  .bw2{animation:flick 1.15s steps(1,end) infinite;animation-delay:-.58s}
+  @keyframes twk{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+  .twk{transform-box:fill-box;transform-origin:50% 50%;animation:twk .55s ease-in-out infinite}
+  .twk2{transform-box:fill-box;transform-origin:50% 50%;animation:twk .55s ease-in-out infinite;animation-delay:-.28s}
+  .twk3{transform-box:fill-box;transform-origin:50% 50%;animation:twk .55s ease-in-out infinite;animation-delay:-.41s}
+  @keyframes gust{0%{transform:translateX(60px);opacity:0}18%{opacity:.85}100%{transform:translateX(-460px);opacity:0}}
+  .gust{animation:gust 1.1s linear infinite}
+  .gust2{animation:gust 1.1s linear infinite;animation-delay:-.36s}
+  .gust3{animation:gust 1.1s linear infinite;animation-delay:-.72s}
+  @media (prefers-reduced-motion:reduce){.frame svg *{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="frame">
+<svg id="art" viewBox="0 0 1600 900" role="img"
+     aria-label="孙悟空驾驶大型飞机，鹈鹕在机翼上骑自行车，展开的翅膀托着北极熊，秦始皇骑在熊上拧螺丝">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#54b6e5"/>
+      <stop offset=".34" stop-color="#a2daf5"/>
+      <stop offset=".70" stop-color="#e0f2fb"/>
+      <stop offset="1" stop-color="#ffeacc"/>
+    </linearGradient>
+    <radialGradient id="sunG" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/>
+      <stop offset=".42" stop-color="#ffeeb0" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffeeb0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloudG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c4d4e3"/>
+    </linearGradient>
+    <linearGradient id="wingG" x1="0" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#fffbf1"/>
+      <stop offset=".5" stop-color="#f2e5cb"/>
+      <stop offset="1" stop-color="#d9c7a7"/>
+    </linearGradient>
+    <linearGradient id="fuseG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".52" stop-color="#f3f6f9"/>
+      <stop offset="1" stop-color="#ccd5de"/>
+    </linearGradient>
+    <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d90ad"/>
+      <stop offset=".5" stop-color="#2c4256"/>
+      <stop offset="1" stop-color="#182734"/>
+    </linearGradient>
+    <linearGradient id="beakG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd67c"/>
+      <stop offset=".6" stop-color="#f5a63f"/>
+      <stop offset="1" stop-color="#e0862a"/>
+    </linearGradient>
+    <linearGradient id="pouchG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffdbb2"/>
+      <stop offset="1" stop-color="#eea478"/>
+    </linearGradient>
+    <linearGradient id="robeG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b4250"/>
+      <stop offset="1" stop-color="#13161c"/>
+    </linearGradient>
+    <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffecac"/>
+      <stop offset=".5" stop-color="#e8bf5e"/>
+      <stop offset="1" stop-color="#c3942d"/>
+    </linearGradient>
+    <linearGradient id="metalG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3f7"/>
+      <stop offset=".5" stop-color="#aab4bf"/>
+      <stop offset="1" stop-color="#78828f"/>
+    </linearGradient>
+    <linearGradient id="blanketG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8493a"/>
+      <stop offset="1" stop-color="#96281d"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="rivet" width="30" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-8.5)">
+      <circle cx="5" cy="5" r="1.9" fill="#000" opacity=".14"/>
+      <circle cx="20" cy="16" r="1.9" fill="#000" opacity=".14"/>
+    </pattern>
+    <g id="cloudA" fill="url(#cloudG)">
+      <ellipse cx="0" cy="0" rx="92" ry="40"/>
+      <ellipse cx="-64" cy="14" rx="54" ry="28"/>
+      <ellipse cx="62" cy="16" rx="62" ry="30"/>
+      <ellipse cx="-8" cy="-26" rx="56" ry="36"/>
+      <ellipse cx="40" cy="-16" rx="42" ry="28"/>
+    </g>
+    <g id="cloudB" fill="url(#cloudG)">
+      <ellipse cx="0" cy="0" rx="126" ry="15"/>
+      <ellipse cx="-44" cy="6" rx="82" ry="11"/>
+      <ellipse cx="50" cy="5" rx="72" ry="10"/>
+    </g>
+    <path id="wingShape" d="M1145 452 C980 462 760 486 500 528 C380 548 282 570 212 590
+      C198 594 196 612 214 618 C340 632 520 626 690 606 C860 586 970 562 1012 548 L1145 452 Z"/>
+    <path id="fuseShape" d="M807 401 C815 366 850 352 900 346 L1245 334 C1382 330 1472 352 1492 400
+      C1504 442 1472 480 1400 494 L1010 510 C922 514 856 494 838 458 C826 434 814 418 807 401 Z"/>
+  </defs>
+
+  <!-- ======================= SKY ======================= -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g>
+    <circle cx="1370" cy="140" r="235" fill="url(#sunG)"/>
+    <g class="rays" opacity=".38" fill="#fff6cf">
+      <g transform="translate(1370,140)">
+        <path d="M0 -80 L8 -236 L-8 -236 Z"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(30)"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(60)"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(90)"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(120)"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(150)"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(180)"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(210)"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(240)"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(270)"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(300)"/>
+        <path d="M0 -80 L8 -236 L-8 -236 Z" transform="rotate(330)"/>
+      </g>
+    </g>
+    <circle cx="1370" cy="140" r="62" fill="#fff9e0"/>
+  </g>
+
+  <!-- ======================= FAR CLOUDS ======================= -->
+  <g transform="translate(1780,190) scale(1.15)"><g class="drift d1" opacity=".82"><use href="#cloudA"/></g></g>
+  <g transform="translate(1780,600) scale(1.5)"><g class="drift d2" opacity=".7"><use href="#cloudA"/></g></g>
+  <g transform="translate(1780,110) scale(.8)"><g class="drift d3" opacity=".55"><use href="#cloudA"/></g></g>
+
+  <!-- distant birds -->
+  <g stroke="#3d4d5c" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55">
+    <g transform="translate(320,150)">
+      <path class="bw" d="M0 0 q9 -12 18 0 q9 -12 18 0"/>
+      <path class="bw2" d="M0 -8 q9 12 18 0 q9 12 18 0"/>
+    </g>
+    <g transform="translate(430,205) scale(.8)">
+      <path class="bw2" d="M0 0 q9 -12 18 0 q9 -12 18 0"/>
+      <path class="bw" d="M0 -8 q9 12 18 0 q9 12 18 0"/>
+    </g>
+    <g transform="translate(245,255) scale(.65)">
+      <path class="bw" d="M0 0 q9 -12 18 0 q9 -12 18 0"/>
+      <path class="bw2" d="M0 -8 q9 12 18 0 q9 12 18 0"/>
+    </g>
+  </g>
+
+  <!-- ======================= PLANE + RIDER ======================= -->
+  <g id="scene">
+    <!-- tail -->
+    <g>
+      <path d="M858 402 L784 384 L772 395 L846 420 Z" fill="#d5dde5" stroke="#aab6c1" stroke-width="2"/>
+      <path d="M812 358 C800 320 806 276 826 242 C832 230 844 232 848 244
+               C856 276 868 316 884 352 Z" fill="url(#fuseG)" stroke="#b9c4ce" stroke-width="2"/>
+      <path d="M846 250 C842 292 848 326 862 352" fill="none" stroke="#d8493a" stroke-width="9" opacity=".9"/>
+      <circle cx="826" cy="252" r="9" fill="#1d2a36"/>
+      <circle cx="812" cy="300" r="6" fill="#fff8e6" class="strobe" filter="url(#glow)"/>
+    </g>
+
+    <!-- fuselage -->
+    <use href="#fuseShape" fill="url(#fuseG)" stroke="#b8c3cd" stroke-width="2.5"/>
+    <path d="M840 452 C920 470 1080 474 1330 462 C1420 457 1468 446 1490 428"
+          fill="none" stroke="#d8493a" stroke-width="12" opacity=".92"/>
+    <path d="M842 434 C930 450 1100 454 1340 442 C1420 437 1470 428 1488 412"
+          fill="none" stroke="#1d3a5c" stroke-width="6" opacity=".85"/>
+    <!-- cabin windows -->
+    <g fill="#20364a">
+      <rect x="902" y="374" width="17" height="21" rx="5"/>
+      <rect x="935" y="374" width="17" height="21" rx="5"/>
+      <rect x="968" y="374" width="17" height="21" rx="5"/>
+      <rect x="1001" y="374" width="17" height="21" rx="5"/>
+      <rect x="1034" y="374" width="17" height="21" rx="5"/>
+      <rect x="1067" y="374" width="17" height="21" rx="5"/>
+      <rect x="1100" y="374" width="17" height="21" rx="5"/>
+      <rect x="1133" y="374" width="17" height="21" rx="5"/>
+      <rect x="1166" y="374" width="17" height="21" rx="5"/>
+      <rect x="1199" y="374" width="17" height="21" rx="5"/>
+      <rect x="1232" y="374" width="17" height="21" rx="5"/>
+      <rect x="1265" y="374" width="17" height="21" rx="5"/>
+      <rect x="1298" y="374" width="17" height="21" rx="5"/>
+      <rect x="1331" y="374" width="17" height="21" rx="5"/>
+    </g>
+    <g fill="none" stroke="#aab6c1" stroke-width="2">
+      <rect x="890" y="356" width="44" height="150" rx="10"/>
+      <rect x="1318" y="356" width="44" height="150" rx="10"/>
+    </g>
+    <text x="1150" y="486" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif"
+          font-size="36" font-weight="700" letter-spacing="7" fill="#16324a">大鹈鹕航空</text>
+    <text x="1160" y="512" font-family="Helvetica,Arial,sans-serif"
+          font-size="15" letter-spacing="5" fill="#5b7690">PELICAN AIR</text>
+    <!-- cockpit -->
+    <path d="M1392 344 C1432 338 1468 350 1482 372 C1474 386 1440 393 1410 388 L1388 372 Z"
+          fill="url(#glassG)" stroke="#9fb0be" stroke-width="3"/>
+    <path d="M1404 350 C1430 348 1452 358 1460 370" fill="none" stroke="#cfe6f5" stroke-width="4" opacity=".5"/>
+    <!-- 孙悟空 in the cockpit -->
+    <g>
+      <path d="M1478 348 C1520 322 1548 300 1556 282" fill="none" stroke="#8a5a1c" stroke-width="7" stroke-linecap="round"/>
+      <path d="M1478 348 L1470 356" stroke="#c9962f" stroke-width="9" stroke-linecap="round"/>
+      <path d="M1556 282 L1556 268" stroke="#c9962f" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="1556" cy="262" r="8" fill="#d8493a"/>
+      <path d="M1418 400 C1428 418 1444 422 1454 414" fill="none" stroke="#d8493a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M1452 400 C1462 420 1478 424 1488 414" fill="none" stroke="#d8493a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M1412 384 C1418 402 1432 412 1448 412 C1464 412 1478 402 1484 384 Z" fill="#e8b56a"/>
+      <circle cx="1412" cy="362" r="8" fill="#e8b56a"/>
+      <circle cx="1458" cy="362" r="8" fill="#e8b56a"/>
+      <circle cx="1435" cy="360" r="23" fill="#f4cfa4"/>
+      <path d="M1414 350 C1424 342 1448 342 1457 350 L1455 358 C1446 350 1424 350 1416 358 Z" fill="url(#goldG)"/>
+      <circle cx="1420" cy="337" r="3.4" fill="#d8493a"/>
+      <circle cx="1435" cy="334" r="3.4" fill="#d8493a"/>
+      <circle cx="1450" cy="337" r="3.4" fill="#d8493a"/>
+      <path d="M1418 374 q7 -6 14 0" fill="none" stroke="#8a5a1c" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M1440 374 q7 -6 14 0" fill="none" stroke="#8a5a1c" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="1425" cy="362" r="3.2" fill="#22262c"/>
+      <circle cx="1446" cy="362" r="3.2" fill="#22262c"/>
+      <path d="M1428 378 C1434 384 1442 384 1448 377" fill="none" stroke="#a8683a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M1400 392 C1410 384 1424 384 1432 390" fill="none" stroke="url(#metalG)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M1470 390 C1478 382 1490 382 1496 390" fill="none" stroke="url(#metalG)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M1424 396 L1440 412 L1456 396" fill="none" stroke="url(#metalG)" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- wing -->
+    <use href="#wingShape" fill="#cbbb9c" transform="translate(0,7)"/>
+    <use href="#wingShape" fill="url(#wingG)" stroke="#c0b090" stroke-width="2.5"/>
+    <use href="#wingShape" fill="url(#rivet)" opacity=".5"/>
+    <path d="M1145 452 C980 462 760 486 500 528 C380 548 282 570 212 590"
+          fill="none" stroke="#fffdf6" stroke-width="7" opacity=".55"/>
+    <g fill="none" stroke="#b9a684" stroke-width="1.8" opacity=".7">
+      <path d="M1080 470 C930 480 740 502 520 540"/>
+      <path d="M1020 512 C900 520 760 536 600 560"/>
+      <path d="M940 546 C840 554 730 566 620 582"/>
+    </g>
+    <path d="M300 588 L262 628 L318 620 Z" fill="#e7dcc6" stroke="#c0b090" stroke-width="2"/>
+    <g class="nav" filter="url(#glow)">
+      <circle cx="214" cy="604" r="10" fill="#ff5a4a"/>
+      <circle cx="214" cy="604" r="26" fill="#ff5a4a" opacity=".28"/>
+    </g>
+
+    <!-- engine 1 (outboard) -->
+    <g>
+      <ellipse cx="356" cy="646" rx="66" ry="27" fill="#ff5a4a" opacity=".14"/>
+      <g class="prop"><g transform="translate(424,646)" fill="#3a4450" opacity=".85">
+        <path d="M0 0 L7 -60 L-7 -60 Z"/><path d="M0 0 L7 -60 L-7 -60 Z" transform="rotate(90)"/>
+        <path d="M0 0 L7 -60 L-7 -60 Z" transform="rotate(180)"/><path d="M0 0 L7 -60 L-7 -60 Z" transform="rotate(270)"/>
+      </g></g>
+      <path d="M300 616 C294 640 298 664 316 672 C336 681 386 681 404 670 C420 661 424 638 420 616 Z"
+            fill="#eef3f7" stroke="#b4bfc9" stroke-width="2.5"/>
+      <path d="M300 616 C296 632 296 650 304 664" fill="none" stroke="#9aa8b5" stroke-width="2"/>
+      <ellipse cx="418" cy="644" rx="10" ry="24" fill="#2c3641"/>
+      <path d="M330 626 C350 620 380 620 400 626" fill="none" stroke="#d8493a" stroke-width="7" opacity=".85"/>
+    </g>
+
+    <!-- engine 2 (inboard) -->
+    <g>
+      <ellipse cx="774" cy="604" rx="58" ry="24" fill="#ff5a4a" opacity=".13"/>
+      <g class="prop2"><g transform="translate(834,604)" fill="#3a4450" opacity=".85">
+        <path d="M0 0 L6 -52 L-6 -52 Z"/><path d="M0 0 L6 -52 L-6 -52 Z" transform="rotate(90)"/>
+        <path d="M0 0 L6 -52 L-6 -52 Z" transform="rotate(180)"/><path d="M0 0 L6 -52 L-6 -52 Z" transform="rotate(270)"/>
+      </g></g>
+      <path d="M726 578 C721 598 724 618 740 625 C757 632 796 632 812 622 C826 613 830 594 826 578 Z"
+            fill="#eef3f7" stroke="#b4bfc9" stroke-width="2.5"/>
+      <ellipse cx="828" cy="602" rx="9" ry="21" fill="#2c3641"/>
+      <path d="M752 586 C768 581 792 581 808 586" fill="none" stroke="#d8493a" stroke-width="6" opacity=".85"/>
+    </g>
+
+    <!-- ================= THE RIDE ================= -->
+    <g id="stack" transform="translate(480,550) rotate(-8.46)">
+      <!-- rear shadow on wing -->
+      <ellipse cx="120" cy="6" rx="220" ry="26" fill="#8d7c63" opacity=".22"/>
+
+      <!-- ---------- bicycle ---------- -->
+      <g id="wR" transform="translate(0,-46)">
+        <circle r="46" fill="none" stroke="#20242b" stroke-width="10"/>
+        <circle r="33" fill="none" stroke="#cfd6de" stroke-width="4"/>
+        <g stroke="#eef3f8" stroke-width="1.7" opacity=".95">
+          <line y1="-33" y2="33"/><line y1="-33" y2="33" transform="rotate(30)"/>
+          <line y1="-33" y2="33" transform="rotate(60)"/><line y1="-33" y2="33" transform="rotate(90)"/>
+          <line y1="-33" y2="33" transform="rotate(120)"/><line y1="-33" y2="33" transform="rotate(150)"/>
+        </g>
+        <circle r="6" fill="#8a929c"/>
+        <circle r="8" fill="none" stroke="#c3ccd5" stroke-width="3" stroke-dasharray="2 3"/>
+      </g>
+      <g id="wF" transform="translate(260,-46)">
+        <circle r="46" fill="none" stroke="#20242b" stroke-width="10"/>
+        <circle r="33" fill="none" stroke="#cfd6de" stroke-width="4"/>
+        <g stroke="#eef3f8" stroke-width="1.7" opacity=".95">
+          <line y1="-33" y2="33"/><line y1="-33" y2="33" transform="rotate(30)"/>
+          <line y1="-33" y2="33" transform="rotate(60)"/><line y1="-33" y2="33" transform="rotate(90)"/>
+          <line y1="-33" y2="33" transform="rotate(120)"/><line y1="-33" y2="33" transform="rotate(150)"/>
+        </g>
+        <circle r="6" fill="#8a929c"/>
+      </g>
+      <!-- chain -->
+      <g stroke="#4c545e" stroke-width="3.4" fill="none">
+        <path d="M108 -60 L0 -54"/>
+        <path d="M108 -20 L0 -38"/>
+      </g>
+      <!-- frame -->
+      <g stroke="#c0392b" stroke-linecap="round" fill="none">
+        <path d="M0 -46 L108 -40" stroke-width="8"/>
+        <path d="M0 -46 L34 -146" stroke-width="6"/>
+        <path d="M108 -40 L34 -146" stroke-width="8"/>
+        <path d="M34 -146 L238 -152" stroke-width="8"/>
+        <path d="M108 -40 L248 -118" stroke-width="10"/>
+        <path d="M238 -152 L248 -118" stroke-width="10"/>
+        <path d="M248 -118 C254 -90 258 -68 260 -46" stroke-width="7"/>
+      </g>
+      <path d="M108 -40 L248 -118" stroke="#8e2418" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none"/>
+      <!-- saddle -->
+      <path d="M34 -146 L30 -160" stroke="#3a4450" stroke-width="6"/>
+      <path d="M-6 -158 C-4 -167 10 -170 24 -168 C40 -166 56 -162 62 -158 C54 -153 38 -151 22 -152 C6 -153 -4 -154 -6 -158 Z"
+            fill="#6b4a33" stroke="#4a3222" stroke-width="2"/>
+      <!-- rear rack + toolbox -->
+      <g>
+        <path d="M-62 -156 L-4 -150" stroke="#3a4450" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-56 -154 L0 -50" stroke="#3a4450" stroke-width="4"/>
+        <path d="M-20 -152 L0 -50" stroke="#3a4450" stroke-width="4"/>
+        <rect x="-72" y="-186" width="66" height="32" rx="5" fill="#d8493a" stroke="#9c2f22" stroke-width="2.5"/>
+        <rect x="-72" y="-176" width="66" height="7" fill="#f0c33c" opacity=".9"/>
+        <path d="M-64 -186 L-58 -204 M-40 -186 L-36 -206 M-16 -186 L-12 -202" stroke="#8a929c" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- handlebar -->
+      <path d="M248 -118 L240 -164" stroke="#3a4450" stroke-width="7"/>
+      <path d="M224 -166 C236 -178 262 -180 274 -172" fill="none" stroke="#3a4450" stroke-width="7" stroke-linecap="round"/>
+      <rect x="216" y="-172" width="20" height="12" rx="6" fill="#20242b" transform="rotate(-8 226 -166)"/>
+      <rect x="262" y="-176" width="22" height="12" rx="6" fill="#20242b" transform="rotate(12 273 -170)"/>
+      <path d="M256 -178 a9 9 0 1 1 0 .1" fill="url(#goldG)" stroke="#a97f24" stroke-width="1.5"/>
+      <!-- bell -->
+      <path d="M244 -180 a10 8 0 0 1 20 0 z" fill="url(#goldG)" stroke="#a97f24" stroke-width="1.5"/>
+      <!-- cranks / pedals -->
+      <g id="crankF" transform="translate(108,-40) rotate(180)">
+        <path d="M0 0 L26 0" stroke="#5a626c" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="26" cy="0" r="4" fill="#2c333b"/>
+      </g>
+      <g id="crankN" transform="translate(108,-40)">
+        <path d="M0 0 L26 0" stroke="#5a626c" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="26" cy="0" r="4" fill="#2c333b"/>
+      </g>
+      <g id="ring" transform="translate(108,-40)">
+        <circle r="20" fill="none" stroke="#c8d0d8" stroke-width="4" stroke-dasharray="2.5 3.5"/>
+        <circle r="6" fill="#8a929c"/>
+      </g>
+      <!-- legs -->
+      <polyline id="legF" points="" fill="none" stroke="#c98a4e" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline id="legN" points="" fill="none" stroke="#e8a56a" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- pedals + webbed feet (kept level by JS) -->
+      <g id="footF">
+        <rect x="-18" y="-6" width="36" height="10" rx="4" fill="#3a4450"/>
+        <path d="M-15 1 C-5 -7 13 -7 21 0 C24 4 19 7 13 7 L-11 7 C-18 7 -19 4 -15 1 Z"
+              fill="#c98a4e" stroke="#a86a34" stroke-width="1.6"/>
+        <path d="M1 -5 L5 6 M9 -5 L11 6" stroke="#a86a34" stroke-width="1.2"/>
+      </g>
+      <g id="footN">
+        <rect x="-18" y="-6" width="36" height="10" rx="4" fill="#3a4450"/>
+        <path d="M-15 1 C-5 -7 13 -7 21 0 C24 4 19 7 13 7 L-11 7 C-18 7 -19 4 -15 1 Z"
+              fill="#e8a56a" stroke="#c07a3e" stroke-width="1.6"/>
+        <path d="M1 -5 L5 6 M9 -5 L11 6" stroke="#c07a3e" stroke-width="1.2"/>
+      </g>
+      <!-- feather tufts over hips -->
+      <g fill="#fdfcf6" stroke="#e2ddd0" stroke-width="1.5">
+        <ellipse cx="50" cy="-152" rx="20" ry="12"/>
+        <ellipse cx="76" cy="-150" rx="18" ry="11"/>
+      </g>
+      <!-- ================= PELICAN ================= -->
+      <!-- aft wing (spread, cradling the bear) -->
+      <g class="wAft">
+        <path d="M62 -226 C20 -238 -30 -250 -100 -256 C-160 -261 -204 -260 -226 -254
+                 C-242 -250 -240 -237 -218 -235 C-170 -233 -110 -227 -50 -221
+                 C-10 -217 40 -215 66 -217 Z"
+              fill="#fdfcf6" stroke="#e2ddd0" stroke-width="2"/>
+        <path d="M-176 -256 C-204 -259 -226 -257 -238 -252 C-228 -243 -202 -239 -176 -241 Z" fill="#2f343c"/>
+        <g fill="none" stroke="#e2ddd0" stroke-width="1.6">
+          <path d="M-64 -250 C-94 -255 -124 -257 -154 -257"/>
+          <path d="M-44 -243 C-74 -248 -104 -250 -134 -250"/>
+          <path d="M-24 -236 C-54 -241 -84 -243 -114 -243"/>
+        </g>
+      </g>
+
+      <!-- body -->
+      <path d="M-30 -190 C-34 -212 -14 -232 20 -236 C56 -240 92 -230 106 -210
+               C116 -196 112 -176 96 -168 C74 -158 40 -156 8 -162
+               C-8 -166 -26 -174 -30 -190 Z"
+            fill="#fdfcf6" stroke="#e2ddd0" stroke-width="2"/>
+      <ellipse cx="38" cy="-166" rx="52" ry="8" fill="#eae5d8"/>
+      <g fill="none" stroke="#e2ddd0" stroke-width="1.6">
+        <path d="M4 -216 C22 -224 44 -226 66 -222"/>
+        <path d="M0 -204 C20 -212 46 -214 70 -209"/>
+      </g>
+      <!-- tail -->
+      <path d="M-30 -196 C-58 -208 -78 -218 -94 -230 C-80 -224 -60 -214 -44 -200 Z"
+            fill="#fdfcf6" stroke="#e2ddd0" stroke-width="2"/>
+      <path d="M-34 -186 C-62 -194 -84 -202 -100 -212 C-84 -208 -62 -200 -46 -190 Z"
+            fill="#f4f1e6" stroke="#e2ddd0" stroke-width="1.5"/>
+      <path d="M-26 -208 C-48 -218 -64 -226 -76 -236" fill="none" stroke="#2f343c" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- neck / head / bill -->
+      <g class="neck">
+        <path d="M86 -206 C98 -230 106 -250 124 -266" fill="none" stroke="#e6e1d3" stroke-width="33" stroke-linecap="round"/>
+        <path d="M86 -206 C98 -230 106 -250 124 -266" fill="none" stroke="#fdfcf6" stroke-width="27" stroke-linecap="round"/>
+        <circle cx="130" cy="-272" r="21" fill="#fdfcf6" stroke="#e6e1d3" stroke-width="2"/>
+        <path d="M118 -289 C124 -298 138 -298 143 -289" fill="none" stroke="#efeada" stroke-width="5" stroke-linecap="round"/>
+        <path d="M144 -278 C178 -283 214 -274 240 -259 C247 -256 245 -249 236 -249
+                 C208 -251 174 -259 148 -263 Z"
+              fill="url(#beakG)" stroke="#d68a2a" stroke-width="1.5"/>
+        <path d="M224 -260 C236 -258 244 -256 247 -253 C241 -249 231 -249 221 -251 Z" fill="#3a3f47"/>
+        <path d="M148 -263 C158 -242 186 -228 212 -234 C227 -237 235 -247 231 -255
+                 C216 -259 186 -257 162 -260 Z"
+              fill="url(#pouchG)" stroke="#e09a63" stroke-width="1.5"/>
+        <path d="M168 -250 C190 -242 214 -244 228 -251" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <path d="M160 -240 C180 -232 206 -234 222 -242" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/>
+        <circle cx="134" cy="-278" r="4.2" fill="#22262c"/>
+        <circle cx="135.6" cy="-279.6" r="1.5" fill="#fff"/>
+        <path d="M125 -287 q9 -6 18 -2" fill="none" stroke="#d8d2c2" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+
+      <!-- forward wing (spread) -->
+      <g class="wFwd">
+        <path d="M58 -230 C100 -244 160 -254 220 -256 C260 -257 288 -253 302 -246
+                 C292 -235 258 -229 218 -227 C160 -225 100 -219 62 -215 Z"
+              fill="#fdfcf6" stroke="#e2ddd0" stroke-width="2"/>
+        <path d="M238 -255 C266 -256 288 -252 301 -246 C288 -239 262 -238 238 -240 Z" fill="#2f343c"/>
+        <g fill="none" stroke="#e2ddd0" stroke-width="1.6">
+          <path d="M118 -247 C158 -252 198 -254 240 -254"/>
+          <path d="M96 -238 C136 -243 178 -245 220 -245"/>
+          <path d="M76 -230 C112 -235 152 -237 190 -237"/>
+        </g>
+      </g>
+
+      <!-- service plate on the wing (Qin's bolt) -->
+      <g>
+        <rect x="146" y="-258" width="56" height="15" rx="4" fill="#9aa4ae" stroke="#6f7883" stroke-width="2"/>
+        <circle cx="158" cy="-250" r="3.6" fill="#4d565f"/>
+        <circle cx="190" cy="-250" r="3.6" fill="#4d565f"/>
+        <g id="bolt">
+          <circle cx="173" cy="-260" r="9.5" fill="url(#metalG)" stroke="#6f7883" stroke-width="1.6"/>
+          <path d="M165 -260 L181 -260 M173 -268 L173 -252" stroke="#4d565f" stroke-width="3.2"/>
+          <circle cx="173" cy="-260" r="3" fill="#4d565f"/>
+        </g>
+        <g fill="#fff3b0">
+          <g class="twk"><path d="M0 -16 L4 -6 L14 -4 L4 -2 L0 8 L-4 -2 L-14 -4 L-4 -6 Z" transform="translate(140,-286) scale(.9)"/></g>
+          <g class="twk2"><path d="M0 -12 L3 -4 L11 -3 L3 -1 L0 6 L-3 -1 L-11 -3 L-3 -4 Z" transform="translate(206,-292)"/></g>
+          <g class="twk3"><path d="M0 -9 L2.5 -3 L9 -2 L2.5 -1 L0 5 L-2.5 -1 L-9 -2 L-2.5 -3 Z" transform="translate(160,-310) scale(.8)"/></g>
+        </g>
+      </g>
+
+      <!-- ================= POLAR BEAR ================= -->
+      <g class="bear">
+        <!-- saddle blanket -->
+        <path d="M-14 -244 C14 -256 62 -256 92 -244 C98 -228 92 -214 82 -206
+                 C60 -194 24 -202 6 -214 C-6 -224 -16 -234 -14 -244 Z"
+              fill="url(#blanketG)" stroke="#7d1f16" stroke-width="2"/>
+        <path d="M-10 -238 C18 -248 64 -248 94 -238" fill="none" stroke="url(#goldG)" stroke-width="4" opacity=".9"/>
+        <!-- neck -->
+        <path d="M8 -306 C36 -318 74 -336 112 -348" fill="none" stroke="#ded7c9" stroke-width="38" stroke-linecap="round"/>
+        <path d="M8 -306 C36 -318 74 -336 112 -348" fill="none" stroke="#f8f5ef" stroke-width="34" stroke-linecap="round"/>
+        <!-- body -->
+        <ellipse cx="6" cy="-298" rx="52" ry="40" fill="#f8f5ef" stroke="#ded7c9" stroke-width="2"/>
+        <ellipse cx="6" cy="-288" rx="40" ry="28" fill="#fffdf8" opacity=".8"/>
+        <ellipse cx="52" cy="-266" rx="17" ry="11" fill="#f8f5ef" stroke="#ded7c9" stroke-width="1.6"/>
+        <ellipse cx="-48" cy="-286" rx="13" ry="10" fill="#f8f5ef" stroke="#ded7c9" stroke-width="1.6"/>
+        <!-- head -->
+        <circle cx="122" cy="-354" r="25" fill="#f8f5ef" stroke="#ded7c9" stroke-width="2"/>
+        <circle cx="104" cy="-374" r="9" fill="#f8f5ef" stroke="#ded7c9" stroke-width="1.8"/>
+        <circle cx="104" cy="-374" r="4.5" fill="#e8b9b0"/>
+        <circle cx="140" cy="-370" r="9" fill="#f8f5ef" stroke="#ded7c9" stroke-width="1.8"/>
+        <circle cx="140" cy="-370" r="4.5" fill="#e8b9b0"/>
+        <ellipse cx="140" cy="-347" rx="18" ry="12" fill="#fffdf9"/>
+        <path d="M132 -353 C132 -347 140 -343 148 -347 C152 -349 152 -355 148 -357 C140 -360 134 -358 132 -353 Z" fill="#22262c"/>
+        <circle cx="110" cy="-360" r="3.2" fill="#22262c"/>
+        <circle cx="111" cy="-361" r="1.1" fill="#fff"/>
+        <circle cx="128" cy="-358" r="3.2" fill="#22262c"/>
+        <circle cx="129" cy="-359" r="1.1" fill="#fff"/>
+        <path d="M122 -339 C128 -335 138 -335 144 -338" fill="none" stroke="#c9bfae" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- front paw holding the pelican's neck -->
+        <path d="M26 -308 C46 -296 72 -276 96 -260" fill="none" stroke="#ded7c9" stroke-width="22" stroke-linecap="round"/>
+        <path d="M26 -308 C46 -296 72 -276 96 -260" fill="none" stroke="#f8f5ef" stroke-width="19" stroke-linecap="round"/>
+        <ellipse cx="102" cy="-257" rx="15" ry="10" fill="#f8f5ef" stroke="#ded7c9" stroke-width="1.6" transform="rotate(18 102 -257)"/>
+        <g fill="#3a3f47">
+          <circle cx="106" cy="-263" r="2"/><circle cx="112" cy="-260" r="2"/><circle cx="117" cy="-256" r="2"/>
+        </g>
+      </g>
+
+      <!-- ================= QIN SHI HUANG ================= -->
+      <g class="qin">
+        <path d="M6 -344 C-2 -322 -12 -302 -18 -286 C2 -280 38 -282 62 -288
+                 C70 -304 74 -326 70 -348 Z" fill="url(#robeG)"/>
+        <path d="M-18 -286 C2 -280 38 -282 62 -288 C64 -284 64 -282 64 -279
+                 C38 -273 2 -271 -18 -277 Z" fill="url(#goldG)"/>
+        <path d="M0 -368 C0 -384 12 -396 30 -396 C48 -396 58 -383 58 -368
+                 C58 -352 46 -344 30 -344 C14 -344 0 -352 0 -368 Z" fill="#2b3038"/>
+        <path d="M8 -352 C18 -348 42 -348 52 -352 L52 -346 C40 -342 18 -342 8 -346 Z" fill="url(#goldG)"/>
+        <path d="M2 -382 C14 -374 22 -368 28 -360" fill="none" stroke="#2b3038" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="30" cy="-357" r="8" fill="#f2c9a0"/>
+        <path d="M34 -378 C48 -370 58 -364 66 -357" fill="none" stroke="#2b3038" stroke-width="13" stroke-linecap="round"/>
+        <path d="M66 -357 C78 -349 88 -342 95 -336" fill="none" stroke="#39404d" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="96" cy="-334" r="9" fill="#f2c9a0"/>
+        <circle cx="28" cy="-404" r="15" fill="#f2c9a0"/>
+        <path d="M14 -400 C12 -388 24 -380 34 -383 C44 -386 46 -395 41 -402 C36 -406 24 -406 14 -400 Z" fill="#1b1e24"/>
+        <path d="M18 -398 C24 -394 32 -394 38 -397" fill="none" stroke="#1b1e24" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="21" cy="-407" r="2.4" fill="#22262c"/>
+        <circle cx="35" cy="-407" r="2.4" fill="#22262c"/>
+        <path d="M16 -414 q6 -4 12 -1 M30 -415 q6 -3 11 0" fill="none" stroke="#1b1e24" stroke-width="2" stroke-linecap="round"/>
+        <path d="M6 -424 L54 -424 L50 -414 L10 -414 Z" fill="#1b1e24" stroke="url(#goldG)" stroke-width="2"/>
+        <rect x="4" y="-427" width="52" height="5" rx="2" fill="url(#goldG)"/>
+        <g fill="url(#goldG)">
+          <circle cx="12" cy="-411" r="2.6"/><circle cx="12" cy="-405" r="2.6"/><circle cx="12" cy="-399" r="2.6"/>
+          <circle cx="23" cy="-411" r="2.6"/><circle cx="23" cy="-405" r="2.6"/><circle cx="23" cy="-399" r="2.6"/>
+          <circle cx="34" cy="-411" r="2.6"/><circle cx="34" cy="-405" r="2.6"/><circle cx="34" cy="-399" r="2.6"/>
+          <circle cx="45" cy="-411" r="2.6"/><circle cx="45" cy="-405" r="2.6"/><circle cx="45" cy="-399" r="2.6"/>
+        </g>
+      </g>
+
+      <!-- long electric screwdriver -->
+      <g id="drill" transform="translate(173,-258) rotate(-45)">
+        <rect x="-5.5" y="-104" width="12" height="106" rx="5" fill="url(#metalG)" stroke="#6f7883" stroke-width="1.4"/>
+        <rect x="-9" y="-136" width="19" height="7" rx="3" fill="#2f363f"/>
+        <rect x="-10" y="-172" width="32" height="46" rx="13" fill="#2f363f" stroke="#1b2129" stroke-width="2"/>
+        <rect x="-10" y="-162" width="32" height="9" fill="#f0c33c" opacity=".95"/>
+        <path d="M10 -166 q13 9 0 20" fill="none" stroke="#1b2129" stroke-width="4.5"/>
+        <path d="M0 -3 L6 -3 L3 9 Z" fill="#8a929c" stroke="#5f6873" stroke-width="1.1"/>
+      </g>
+
+      <!-- speed gusts -->
+      <g stroke="#ffffff" stroke-linecap="round" fill="none" opacity=".85">
+        <g transform="translate(-24,-206)"><g class="gust"><path d="M0 0 L118 0" stroke-width="4.5"/></g></g>
+        <g transform="translate(-24,-152)"><g class="gust2"><path d="M0 0 L86 0" stroke-width="3.5"/></g></g>
+        <g transform="translate(-24,-96)"><g class="gust3"><path d="M0 0 L140 0" stroke-width="5"/></g></g>
+      </g>
+    </g>
+  </g>
+  <!-- ======================= FOREGROUND ======================= -->
+  <g transform="translate(1780,810) scale(1.7)"><g class="drift d4" opacity=".8"><use href="#cloudA"/></g></g>
+  <g transform="translate(1780,300) scale(.7)"><g class="drift d5" opacity=".5"><use href="#cloudB"/></g></g>
+  <g transform="translate(1780,690) scale(1.15)"><g class="drift d5" opacity=".45"><use href="#cloudB"/></g></g>
+  <g transform="translate(1780,470) scale(.9)"><g class="drift d4" opacity=".38"><use href="#cloudB"/></g></g>
+</svg>
+</div>
+<div class="cap">
+  <h1>鹈鹕 · 北极熊 · 秦始皇 · 孙悟空 —— 万米高空机翼骑行</h1>
+  <p>单文件 2D SVG 动画：曲柄双踏板 180° 对置、两段腿 IK 实时解算、脚踝贴合踏板；机翼随风起伏、翅膀扇动、云层视差漂流。</p>
+</div>
+<script>
+(function(){
+  var S=function(id){return document.getElementById(id)};
+  var stack=S('stack'),wR=S('wR'),wF=S('wF'),crankN=S('crankN'),crankF=S('crankF'),
+      ring=S('ring'),footN=S('footN'),footF=S('footF'),legN=S('legN'),legF=S('legF'),
+      scene=S('scene'),drill=S('drill'),bolt=S('bolt');
+  var BBx=108,BBy=-40,CR=26,L1=72,L2=80;
+  var HIPN={x:74,y:-150},HIPF={x:52,y:-152};
+  var TAU=Math.PI*2,D=180/Math.PI;
+  /* two-bone IK: hip -> knee -> ankle(ankle glued to the pedal) */
+  function ik(h,ax,ay,bend){
+    var dx=ax-h.x,dy=ay-h.y,d=Math.sqrt(dx*dx+dy*dy),m=L1+L2-0.5,k;
+    if(d>m){k=m/d;ax=h.x+dx*k;ay=h.y+dy*k;d=m;dx=ax-h.x;dy=ay-h.y;}
+    var base=Math.atan2(dy,dx);
+    var c=(d*d+L1*L1-L2*L2)/(2*d*L1);
+    var A=Math.acos(Math.max(-1,Math.min(1,c)));
+    var ang=base+bend*A;
+    return{kx:h.x+L1*Math.cos(ang),ky:h.y+L1*Math.sin(ang),ax:ax,ay:ay};
+  }
+  var t0=null;
+  function frame(t){
+    if(t0===null)t0=t;
+    var el=(t-t0)/1000;
+    var a=(el*2.6)%TAU;                 /* crank angle, rad */
+    var ad=a*D;
+    wR.setAttribute('transform','translate(0,-46) rotate('+(ad*2.2)+')');
+    wF.setAttribute('transform','translate(260,-46) rotate('+(ad*2.2)+')');
+    crankN.setAttribute('transform','translate('+BBx+','+BBy+') rotate('+ad+')');
+    crankF.setAttribute('transform','translate('+BBx+','+BBy+') rotate('+(ad+180)+')');
+    ring.setAttribute('transform','translate('+BBx+','+BBy+') rotate('+ad+')');
+    var pNx=BBx+CR*Math.cos(a), pNy=BBy+CR*Math.sin(a);
+    var pFx=BBx-CR*Math.cos(a), pFy=BBy-CR*Math.sin(a);
+    var flex=0.5*Math.sin(a)*D;
+    footN.setAttribute('transform','translate('+pNx+','+pNy+') rotate('+flex+')');
+    footF.setAttribute('transform','translate('+pFx+','+pFy+') rotate('+(-flex)+')');
+    var kN=ik(HIPN,pNx,pNy,-1),kF=ik(HIPF,pFx,pFy,-1);
+    legN.setAttribute('points',HIPN.x+','+HIPN.y+' '+kN.kx+','+kN.ky+' '+kN.ax+','+kN.ay);
+    legF.setAttribute('points',HIPF.x+','+HIPF.y+' '+kF.kx+','+kF.ky+' '+kF.ax+','+kF.ay);
+    var bounce=-1.8*Math.sin(a*2);
+    stack.setAttribute('transform','translate(480,550) rotate(-8.46) translate(0,'+bounce+')');
+    scene.setAttribute('transform','translate(0,'+(Math.sin(el*0.85)*11)+') rotate('+(Math.sin(el*0.85+0.7)*1.5)+',1140,450)');
+    drill.setAttribute('transform','translate(173,-258) rotate('+(-45+Math.sin(el*22)*2.4)+')');
+    bolt.setAttribute('transform','rotate('+((el*10)%360)+',173,-260)');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
