@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9e5d6">
+  <title>云上赶工记 · 一场不太合理的飞行</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#e9e5d6;color:#29464a}
+    body{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;display:grid;place-items:center;min-height:100svh;padding:20px}
+    main{position:relative;width:min(1440px,100%);border:1px solid #657b773d;background:#f6efda;box-shadow:0 18px 70px #39555418;overflow:hidden}
+    svg.scene{display:block;width:100%;height:auto}button{font:12px system-ui,sans-serif;letter-spacing:.08em;border:1px solid #62797566;background:#f8f2e4de;color:#29464a;border-radius:30px;padding:11px 18px;cursor:pointer;backdrop-filter:blur(8px)}
+    button:hover{background:#fff9eb}button:focus-visible{outline:3px solid #ac593d;outline-offset:4px}
+    .controls{position:absolute;bottom:3.5%;right:4%;display:flex;gap:8px}.outline{stroke:#344e50;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.fine{fill:none;stroke:#496165;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}.goldline{fill:none;stroke:#d6b269;stroke-width:2;stroke-linecap:round}.rivet{fill:#60817e;stroke:none}.paper{mix-blend-mode:multiply;pointer-events:none}
+    .flight{animation:float 6s ease-in-out infinite;transform-origin:750px 680px}.cargo{animation:balance 3s ease-in-out infinite;transform-origin:752px 554px}.wing-l{animation:wing-left 3s ease-in-out infinite;transform-origin:744px 490px}.wing-r{animation:wing-right 3s ease-in-out infinite;transform-origin:756px 490px}
+    .wheel{animation:spin 1.8s linear infinite}.rear-wheel{transform-origin:634px 669px}.front-wheel{transform-origin:867px 669px}.fan{animation:spin .6s linear infinite;transform-origin:1041px 818px}.fan-back{animation:spin .75s linear infinite;transform-origin:988px 719px}
+    .clouds-back{animation:drift 70s linear infinite}.clouds-front{animation:drift 36s linear infinite}.scarf{animation:scarf 1.1s ease-in-out infinite;transform-origin:1192px 651px}.ribbon{animation:ribbon 2.1s ease-in-out infinite;transform-origin:738px 283px}.drill{animation:drill .14s linear infinite;transform-origin:846px 326px}.spark{animation:sparks .5s steps(2,end) infinite}.spark.second{animation-delay:.23s}.blink{animation:blink 5.6s infinite;transform-box:fill-box;transform-origin:center}.beads{animation:beads 3s ease-in-out infinite;transform-origin:745px 207px}
+    .wind{stroke-dasharray:120 500;animation:wind 3s linear infinite}.wind.two{animation-delay:-1.4s}.paused *{animation-play-state:paused!important}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-.3deg)}50%{transform:translateY(-9px) rotate(.3deg)}}
+    @keyframes balance{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-3px) rotate(.5deg)}}
+    @keyframes wing-left{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}@keyframes wing-right{0%,100%{transform:rotate(1deg)}50%{transform:rotate(-1deg)}}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes drift{to{transform:translateX(-1440px)}}
+    @keyframes scarf{0%,100%{transform:skewY(-4deg)}50%{transform:skewY(5deg)}}@keyframes ribbon{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+    @keyframes drill{50%{transform:translateY(1.2px)}}@keyframes sparks{0%,70%{opacity:1}71%,100%{opacity:0}}@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}@keyframes beads{50%{transform:rotate(3deg)}}@keyframes wind{to{stroke-dashoffset:620}}
+    @media(max-width:600px){body{padding:8px}.controls{bottom:2.6%;right:3%}button{font-size:10px;padding:7px 11px}}
+    @media(prefers-reduced-motion:reduce){.scene *{animation-play-state:paused!important}}
+  </style>
+</head>
+<body>
+<main aria-label="云上赶工记，精细 SVG 二维动画">
+<svg class="scene" id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" role="img" aria-labelledby="art-title art-desc">
+  <title id="art-title">云上赶工记</title>
+  <desc id="art-desc">孙悟空在驾驶舱里操纵一架大型四引擎飞机。机翼上，一只长嘴鹈鹕踩着自行车，左右展开的翅膀托住北极熊的四只爪子。穿黑金龙袍、戴十二旒冕冠的秦始皇骑坐在熊背上，用电动螺丝刀拧紧放在熊背前方的铜制机械盒。车轮、脚踏、发动机持续转动，云层飘过，羽翼和衣带随风轻摆。</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5e3de"/><stop offset=".56" stop-color="#f5ecd4"/><stop offset="1" stop-color="#f0d6ad"/></linearGradient>
+    <radialGradient id="sunGlow"><stop stop-color="#fff8df" stop-opacity=".9"/><stop offset="1" stop-color="#fff8df" stop-opacity="0"/></radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6f3df"/><stop offset=".45" stop-color="#dce6d9"/><stop offset=".67" stop-color="#abc5be"/><stop offset="1" stop-color="#678f8b"/></linearGradient>
+    <linearGradient id="wing" x2=".3" y2="1"><stop stop-color="#eff0da"/><stop offset="1" stop-color="#96b8ad"/></linearGradient>
+    <linearGradient id="white" x2=".3" y2="1"><stop stop-color="#fffcef"/><stop offset=".55" stop-color="#f3f1df"/><stop offset="1" stop-color="#b9ceca"/></linearGradient>
+    <linearGradient id="beak" x2="0" y2="1"><stop stop-color="#edb65e"/><stop offset="1" stop-color="#ca7442"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f1d38a"/><stop offset=".5" stop-color="#c4984e"/><stop offset="1" stop-color="#8d6637"/></linearGradient>
+    <linearGradient id="robe" x2="1" y2="1"><stop stop-color="#364e51"/><stop offset="1" stop-color="#172e33"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#93c5c2"/><stop offset="1" stop-color="#345c65"/></linearGradient>
+    <pattern id="grain" width="150" height="150" patternUnits="userSpaceOnUse"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer></filter><rect width="150" height="150" filter="url(#noise)" opacity=".4"/></pattern>
+    <pattern id="windows" width="37" height="36" patternUnits="userSpaceOnUse"><rect x="9" y="6" width="15" height="21" rx="7" fill="#3a6268" stroke="#eef2dc" stroke-width="2"/><path d="M13 12v8" stroke="#9cc7c5" stroke-width="2"/></pattern>
+    <pattern id="scale" width="24" height="20" patternUnits="userSpaceOnUse"><path d="M0 0Q12 20 24 0M-12 10Q0 30 12 10M12 10Q24 30 36 10" fill="none" stroke="#cfac67" stroke-width=".7" opacity=".35"/></pattern>
+    <g id="cloud" fill="#fff9e8"><path d="M0 65C12 43 38 46 51 49C46 18 75 2 98 13C116-8 158-1 165 28C195 19 224 35 222 57C245 53 262 61 268 72C192 82 80 84 0 74Z"/><path d="M28 75Q120 94 248 72" fill="none" stroke="#e2dfcb" stroke-width="2"/></g>
+    <g id="spokes" fill="none" stroke="#627e79" stroke-width="1.25"><circle r="65"/><circle r="53" stroke="#f1dfb7" stroke-width="2"/><path d="M-61 0H61M0-61V61M-43-43L43 43M-43 43L43-43M-56-23L56 23M-23-56L23 56M-56 23L56-23M-23 56L23-56"/><circle r="7" fill="#dfbd78" stroke="#344e50" stroke-width="2"/></g>
+    <g id="fanblades" fill="#8ba6a0" stroke="#314f54" stroke-width="1"><path d="M0 0Q-26-28-8-35Q9-25 0 0M0 0Q28-26 35-8Q25 9 0 0M0 0Q26 28 8 35Q-9 25 0 0M0 0Q-28 26-35 8Q-25-9 0 0"/><circle r="7" fill="#d9dfcb"/></g>
+    <g id="screw" stroke="#657773" stroke-width="1.4" fill="#cbd6c8"><path d="M-3 0v11l3 4 3-4V0"/><path d="M-4 4l8-2M-4 8l8-2M-3 12l6-2"/><ellipse rx="7" ry="3"/><path d="M-3 0h6" stroke="#3b4e4e"/></g>
+  </defs>
+
+  <!-- A printed, softly lit storybook sky. -->
+  <rect width="1440" height="1000" fill="url(#sky)"/>
+  <circle cx="1080" cy="270" r="300" fill="url(#sunGlow)"/>
+  <circle cx="1080" cy="270" r="105" fill="#faf1cf" opacity=".9"/>
+  <circle cx="1080" cy="270" r="116" fill="none" stroke="#f9f2d9" stroke-width="1"/>
+  <path d="M40 190H370M40 197H190" stroke="#5f7c752e"/>
+  <g fill="#365b5c">
+    <text x="65" y="80" font-family="sans-serif" font-size="11" letter-spacing="5">THE IMPOSSIBLE AIRWAYS</text>
+    <text x="62" y="145" font-size="49" letter-spacing="8">云上赶工记</text>
+    <text x="66" y="177" font-size="14" letter-spacing="3" opacity=".75">一场不太合理的飞行</text>
+  </g>
+  <g transform="translate(1317 73)" stroke="#64837d" fill="none" opacity=".65"><circle r="26" stroke-width=".8"/><path d="M0-35V35M-35 0H35" stroke-width=".7"/><path d="M0-20L5 0 0 20-5 0Z" fill="#64837d"/><circle r="3" fill="#f7efd7"/><text x="-4" y="-43" stroke="none" fill="#64837d" font-family="sans-serif" font-size="9">N</text></g>
+  <g opacity=".58" class="clouds-back"><use href="#cloud" x="140" y="280"/><use href="#cloud" x="1010" y="410"/><use href="#cloud" x="-240" y="500"/><use href="#cloud" x="1580" y="280"/><use href="#cloud" x="2450" y="410"/><use href="#cloud" x="1200" y="500"/></g>
+  <g class="fine" opacity=".35"><path class="wind" d="M80 397H460M1030 170H1370M1000 536H1380"/><path class="wind two" d="M150 435H480M40 605H365M1080 480H1390"/></g>
+  <g fill="none" stroke="#698780" stroke-width="1.5" opacity=".5"><path d="M419 238q9-9 18 0q8-9 17 0M459 255q6-6 12 0q7-6 13 0M393 269q5-6 11 0q6-6 12 0"/></g>
+
+  <g class="flight">
+    <!-- The far wing and far engines sit behind the fuselage. -->
+    <g class="outline">
+      <path d="M678 670L501 458 529 448 922 659Z" fill="#9ab8ad"/>
+      <path d="M512 462L539 461 879 654" fill="none" stroke="#dbe4ce" stroke-width="6"/>
+      <path d="M679 593l66-8 37 37-70 15Z" fill="url(#metal)"/>
+      <ellipse cx="770" cy="622" rx="21" ry="27" fill="#35565b"/><ellipse cx="770" cy="622" rx="13" ry="19" fill="#829d96"/>
+      <path d="M813 675l118-12 61 21-7 77-114-8Q836 747 813 675Z" fill="url(#metal)"/>
+      <ellipse cx="988" cy="719" rx="35" ry="45" fill="#41636a"/>
+      <ellipse cx="988" cy="719" rx="27" ry="35" fill="#233f48"/>
+      <g class="fan-back"><use href="#fanblades" transform="translate(988 719) scale(.75)"/></g>
+      <!-- Tall tail: this is a large passenger aircraft, not a tiny biplane. -->
+      <path d="M208 649L143 439Q143 430 158 433L189 441 334 633Z" fill="#537e7b"/>
+      <path d="M158 448L181 453 300 618 278 615Z" fill="#d5b577" stroke="none"/>
+      <path d="M188 478L229 526 193 529Z" fill="#ede2b9" stroke="none"/>
+      <circle cx="211" cy="545" r="22" fill="#dcbf82"/>
+      <path d="M201 553q-8-20 7-22q16-3 14 11q-1 12-14 7q-8-7 2-10" fill="none" stroke="#486e6b" stroke-width="3"/>
+      <!-- Main fuselage. -->
+      <path d="M165 632C331 628 620 601 1023 620C1149 625 1227 652 1280 690C1319 717 1332 744 1289 761C1208 792 1097 780 984 775L392 714C295 703 216 683 165 654Q146 643 165 632Z" fill="url(#metal)"/>
+      <path d="M194 662C507 670 943 747 1262 747Q1298 747 1310 736" fill="none" stroke="#477a79" stroke-width="10"/>
+      <path d="M205 654C530 665 944 734 1268 735" fill="none" stroke="#d8b572" stroke-width="4"/>
+      <path d="M415 635Q710 620 1073 645L1095 684Q728 663 415 663Z" fill="url(#windows)" stroke="none"/>
+      <path d="M1099 650q16 2 28 8l8 79-31-2Z" fill="none" stroke="#668c87" stroke-width="1.3"/>
+      <path d="M1110 676l13 2 1 19-13-2Z" fill="#527d7d" stroke-width="1"/><path d="M1124 711h5" stroke-width="2"/>
+      <path d="M248 648L81 598 71 611 237 687 384 678Z" fill="url(#wing)"/>
+      <path d="M81 611L244 671 333 668" class="fine"/>
+      <path d="M392 694Q409 680 422 699M455 703Q471 687 487 707" fill="none" stroke="#67908a" stroke-width="1"/>
+      <text x="440" y="688" transform="rotate(5 440 688)" font-family="sans-serif" font-size="13" letter-spacing="5" fill="#3e6868" stroke="none">筋 斗 云 航 空</text>
+      <text x="247" y="650" font-family="monospace" font-size="10" fill="#e9ead5" stroke="none">WUKONG · 072</text>
+    </g>
+    <!-- An open cutaway cockpit makes the monkey at the controls unmistakable. -->
+    <g class="outline">
+      <path d="M1136 646Q1197 654 1240 685L1245 718 1139 705Z" fill="#2d5058"/>
+      <path d="M1145 651Q1203 662 1233 687L1236 708 1147 697Z" fill="url(#glass)" stroke-width="1"/>
+      <path d="M1150 694v-27q2-9 12-8l17 5 5 37" fill="#8a6049"/>
+      <path d="M1158 699l-6-30 24 4 10 32" fill="#9b6242"/>
+      <!-- Wukong's streaming red scarf. -->
+      <path class="scarf" d="M1192 651C1165 631 1145 650 1126 634L1106 638 1126 650 1114 657C1142 669 1166 648 1192 659Z" fill="#b75b43" stroke-width="1.5"/>
+      <path d="M1161 696l4-37q16-12 32 0l13 42Z" fill="#d9aa50"/>
+      <path d="M1175 660l13 23 10-20M1164 690l36 5" fill="none" stroke="#f4d789" stroke-width="4"/>
+      <path d="M1169 649q-15-4-12-15l5-12-4-6 9 1 2-10 8 7q13-8 24 4l10 10-8 11-6 16Z" fill="#9d6744"/>
+      <ellipse cx="1162" cy="634" rx="7" ry="9" fill="#d6a570"/><path d="M1161 631q-5 0-1 7" class="fine"/>
+      <path d="M1171 626q5-8 11-1q9-7 15 4l5 11q-7 15-20 10q-14-3-11-13Z" fill="#f0cc91" stroke-width="1.6"/>
+      <path d="M1167 623q18-11 34 5" fill="none" stroke="#edc564" stroke-width="5"/>
+      <path d="M1178 624q-4-9 2-10q6-1 6 5q3-5 8-1q3 4-3 8" class="goldline"/>
+      <path d="M1177 633l5-1M1191 634l5 2" stroke-width="2"/>
+      <g class="blink" fill="#263e40" stroke="none"><circle cx="1180" cy="636" r="2"/><circle cx="1194" cy="638" r="2"/></g>
+      <path d="M1188 640l4 2-4 2M1181 646q7 6 14 0" class="fine"/>
+      <path d="M1196 671l12 15 14-3" fill="none" stroke="#d7a451" stroke-width="11"/>
+      <path d="M1214 686l9-3" stroke="#f1ce95" stroke-width="8"/>
+      <path d="M1216 700l5-15 12 5" fill="none" stroke="#253e44" stroke-width="4"/>
+      <path d="M1209 705l33 3-2-11-22-8Z" fill="#36535a"/>
+      <circle cx="1229" cy="700" r="2" fill="#d9ae66" stroke="none"/>
+      <path d="M1138 706l108 13" stroke="#e4e6ce" stroke-width="5"/>
+      <!-- Ruyi Jingu Bang stowed just behind the pilot. -->
+      <path d="M1140 696l-16-65" stroke="#924b3d" stroke-width="5"/><path d="M1124 631l-3-12M1140 696l3 10" stroke="#dfbd70" stroke-width="7"/>
+      <path d="M1253 704l27 5q11 6 17 15l-39-5Z" fill="#426b72"/><path d="M1272 709l6 12" stroke="#abc5bb" stroke-width="2"/>
+    </g>
+    <!-- Foreground wing: both tyres touch the same visible wing surface. -->
+    <g class="outline">
+      <path d="M600 715L1131 728 480 867 262 839Z" fill="url(#wing)"/>
+      <path d="M1131 728L1134 737 481 878 262 847 262 839 480 867Z" fill="#709a91"/>
+      <path d="M798 728L1015 751 477 853 327 836Z" fill="#d1ddc8" stroke="#94afa1" stroke-width="1"/>
+      <path d="M699 756l109 18M578 790l102 18M441 823l109 17M483 868l-6-15M790 809l-14-14M930 781l-17-14" class="fine"/>
+      <path d="M357 835l478-113" stroke="#edead0" stroke-width="2"/>
+      <path d="M803 737l38 4-44 12-38-5Z" fill="#b79354" stroke="none" opacity=".65"/>
+      <g class="rivet"><circle cx="454" cy="844" r="2"/><circle cx="495" cy="835" r="2"/><circle cx="536" cy="825" r="2"/><circle cx="577" cy="815" r="2"/><circle cx="618" cy="805" r="2"/><circle cx="659" cy="795" r="2"/><circle cx="700" cy="785" r="2"/><circle cx="741" cy="775" r="2"/><circle cx="782" cy="765" r="2"/><circle cx="823" cy="755" r="2"/></g>
+      <!-- Two near nacelles, with visible spinning intake fans. -->
+      <path d="M881 781l142-13q37 2 47 38l-3 40q-12 28-43 26l-122-12q-31-36-21-79Z" fill="url(#metal)"/>
+      <path d="M887 797l116-9M905 850l108 9" class="fine"/>
+      <ellipse cx="1041" cy="818" rx="41" ry="51" fill="#608780"/><ellipse cx="1041" cy="818" rx="32" ry="42" fill="#263f49"/>
+      <g class="fan"><use href="#fanblades" transform="translate(1041 818)"/></g>
+      <path d="M632 834l97-13q30 5 36 29l-4 30q-8 18-32 19l-86-9q-23-20-11-56Z" fill="url(#metal)"/>
+      <ellipse cx="740" cy="858" rx="27" ry="36" fill="#527b78"/><ellipse cx="740" cy="858" rx="19" ry="27" fill="#2c4a51"/>
+      <g transform="translate(740 858) scale(.6)"><g style="animation:spin .7s linear infinite"><use href="#fanblades"/></g></g>
+      <path d="M271 841l26 3" stroke="#b35941" stroke-width="6"/>
+    </g>
+
+    <!-- Bicycle, mechanically aligned wheels and chain. -->
+    <ellipse cx="749" cy="738" rx="164" ry="10" fill="#345e58" opacity=".14"/>
+    <g class="outline">
+      <circle cx="634" cy="669" r="65" fill="#d6dfc9" fill-opacity=".17" stroke="#344b4b" stroke-width="9"/>
+      <circle cx="867" cy="669" r="65" fill="#d6dfc9" fill-opacity=".17" stroke="#344b4b" stroke-width="9"/>
+      <g class="wheel rear-wheel"><use href="#spokes" x="634" y="669"/></g><g class="wheel front-wheel"><use href="#spokes" x="867" y="669"/></g>
+      <path d="M575 647a62 62 0 0 1 116-3M811 640a63 63 0 0 1 113 2" fill="none" stroke="#b8864e" stroke-width="4"/>
+      <path d="M634 669l68-91 52 91Z M702 578l130 1-78 90M832 579l35 90" fill="none" stroke="#344e50" stroke-width="10"/>
+      <path d="M634 669l68-91 52 91Z M702 578l130 1-78 90M832 579l35 90" fill="none" stroke="#b85b42" stroke-width="6"/>
+      <path d="M702 578l-10-30M832 580l-9-36q-3-13 10-17l25 1" fill="none" stroke="#344e50" stroke-width="6"/>
+      <path d="M834 529l23 1" stroke="#b48654" stroke-width="8"/>
+      <path d="M672 544q17-7 41 0l-1 7-38 1Z" fill="#5a5140"/>
+      <path d="M635 658l118-9q24 4 20 24q-3 15-23 16l-117-8q-13-11 2-23Z" fill="none" stroke="#546964" stroke-width="2"/>
+      <circle cx="754" cy="669" r="21" fill="#acb7a0"/><circle cx="754" cy="669" r="15" fill="#f1dbab" stroke-width="1"/>
+      <path d="M749 654v30M740 669h29" stroke="#b3945a" stroke-width="2"/>
+      <circle cx="854" cy="536" r="8" fill="#e3c27c"/><path d="M850 533l7-1" stroke="#fff0b9" stroke-width="2"/>
+    </g>
+    <!-- The far leg goes behind the bird, the near leg in front. -->
+    <path id="leg-back" d="M720 544L704 602 729 669" fill="none" stroke="#b18449" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="outline">
+      <!-- Pelican tail, body, neck, unmistakable long bill and throat pouch. -->
+      <path d="M694 504l-66-9 32 24-34-5 52 29" fill="#d2dfd4"/>
+      <path d="M684 465C652 491 668 538 704 554C743 573 791 546 803 515C814 483 872 454 860 429C853 413 864 391 886 392C905 390 917 409 909 426C900 444 887 458 873 481C859 509 848 540 817 552C806 576 760 591 725 579C686 567 651 538 657 504C659 483 668 473 684 465Z" fill="url(#white)"/>
+      <path d="M871 425C889 452 851 481 838 510Q829 539 797 548" fill="none" stroke="#a8c4c0" stroke-width="9"/>
+      <path d="M693 539q32 31 69 13M685 530q15 15 29 16" class="fine" opacity=".6"/>
+      <g transform="translate(75 0)">
+      <path d="M818 418C871 417 943 431 1009 450C970 458 881 452 833 440Z" fill="url(#beak)"/>
+      <path d="M834 438C856 475 911 475 956 456L1009 450Z" fill="#e7b76c"/>
+      <path d="M845 447q38 21 80 11M829 431l164 18" fill="none" stroke="#ad7947" stroke-width="1.3"/>
+      <path d="M795 395l-6-12 14 9-1-12 11 12" fill="#f3edda" stroke-width="1.5"/>
+      <circle cx="817" cy="411" r="10" fill="#ddb461" stroke-width="1.4"/><ellipse class="blink" cx="819" cy="411" rx="4" ry="5" fill="#263e43" stroke="none"/><circle cx="821" cy="409" r="1.5" fill="#fff" stroke="none"/>
+      <path d="M804 400q8-6 16-2" fill="none" stroke-width="2"/>
+      </g>
+      <!-- Support wings remain spread; only their tips gently flex. -->
+      <g class="wing-l">
+        <path d="M742 493C703 477 677 460 636 451C596 443 550 430 509 398C503 418 525 442 547 455L513 437C519 457 544 474 565 481L537 473C548 492 577 503 599 504L575 503C597 524 637 524 659 521C684 538 724 525 742 493Z" fill="url(#white)"/>
+        <path d="M733 492Q644 479 540 431M709 497q-51 7-98-4M681 506q-35 5-59 0M646 477l-18 12M623 468l-19 12M597 460l-15 11M570 447l-8 13" class="fine" opacity=".65"/>
+      </g>
+      <g class="wing-r">
+        <path d="M749 489C788 464 830 454 871 454C909 454 945 441 969 417C975 437 958 454 943 464L970 449C966 468 948 482 930 490L949 485C938 504 914 510 894 510L912 512C890 527 858 526 838 519C805 533 767 520 749 489Z" fill="url(#white)"/>
+        <path d="M763 493Q859 480 949 447M797 501q53 8 99-7M826 512q29 4 49-4M870 477l18 13M896 470l15 11M920 461l11 11" class="fine" opacity=".65"/>
+      </g>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="leg-front-outline" d="M755 550L790 606 779 669" stroke="#536257" stroke-width="13"/><path id="leg-front" d="M755 550L790 606 779 669" stroke="#d9ac63" stroke-width="9"/><path id="crank" d="M729 669L779 669" stroke="#3b5654" stroke-width="5"/><path id="foot-front" d="M769 669l23 1-6-7" stroke="#d6a05b" stroke-width="9"/><path id="pedal-front" d="M768 675h24" stroke="#334a49" stroke-width="5"/><path id="pedal-back" d="M718 675h23" stroke="#334a49" stroke-width="5"/></g>
+
+    <g class="cargo">
+      <!-- Four polar-bear paws visibly rest on the two spread wings. -->
+      <g class="outline">
+        <path d="M631 370l-12 67q-17 1-17 13q18 13 39 3l17-66M815 374l23 63q-10 13 0 17h33q10-6-2-15l-14-59" fill="#c7d9d2"/>
+        <path d="M625 349q-25-15-26 4q2 17 22 17" fill="#f6f5e5"/>
+        <path d="M617 363C610 320 650 306 687 312C728 315 772 307 812 318C837 305 864 315 879 332L904 347 894 381 863 395C824 412 773 407 738 404C697 415 655 404 635 391Z" fill="url(#white)"/>
+        <path d="M640 378l-5 61q-22 4-19 15q19 11 43 2l13-57M793 386l17 58q-11 12-3 16h35q9-5 0-13l-10-56" fill="url(#white)"/>
+        <path d="M623 450v6M633 451v7M645 451v6M813 453v6M824 453v7M835 452v6" class="fine"/>
+        <path d="M660 343q47-15 89-5M683 392q29 8 51 2M651 381l6 7 3-9M775 390l5 6 4-7" fill="none" stroke="#b6cbc1" stroke-width="2"/>
+        <!-- Small round ears and a long muzzle distinguish the polar bear. -->
+        <path d="M842 321q-12-22-23-9q-8 14 7 23M877 326q5-22 18-13q10 11-2 23" fill="#f6f4e4"/>
+        <path d="M837 322q-7-12-11-4M883 324q5-10 8-6" fill="none" stroke="#c4cfc0" stroke-width="5"/>
+        <path d="M841 321C871 312 884 331 896 341L923 351Q934 369 914 380L881 389Q851 400 835 373Q825 347 841 321Z" fill="url(#white)"/>
+        <path d="M916 350q17-3 18 8q-2 11-15 11l-9-11Z" fill="#344e50"/><path d="M919 370q-8 11-22 6" class="fine"/>
+        <ellipse class="blink" cx="869" cy="346" rx="3" ry="4" fill="#344e50" stroke="none"/><path d="M862 336l9-1" class="fine"/>
+        <path d="M844 369l-9 13 10 13" fill="none" stroke="#ac5943" stroke-width="10"/>
+        <circle cx="850" cy="387" r="9" fill="url(#gold)"/><text x="850" y="391" text-anchor="middle" font-size="10" fill="#4b5145" stroke="none">秦</text>
+        <!-- Saddle and saddlecloth. -->
+        <path d="M677 317Q718 300 772 317L785 362Q735 378 685 358Z" fill="#a3503d"/>
+        <path d="M685 324q39-12 79 0l11 31q-39 11-82-2Z" fill="none" stroke="#d9b36e" stroke-width="2"/>
+        <path d="M697 354v10M709 357v10M721 359v11M733 360v12M745 359v11M757 357v11M769 355v10" stroke="#d3ac64" stroke-width="3"/>
+      </g>
+      <!-- Qin Shi Huang: black ceremonial robe, dragon, mian crown, bead curtains. -->
+      <g class="outline">
+        <path class="ribbon" d="M739 283C703 280 696 266 669 282Q651 290 630 279L638 295Q662 305 681 294Q709 288 733 300" fill="#a9513f" stroke-width="1.4"/>
+        <path d="M709 281Q690 302 691 330l19 42 26-4-12-41 32-20Z" fill="#283e42"/>
+        <path d="M710 360l-3 14q7 10 30 5l-1-15" fill="#263638"/>
+        <path d="M726 242C702 246 696 279 690 310Q721 330 775 321L784 299 773 258 754 244Z" fill="url(#robe)"/>
+        <path d="M726 242C702 246 696 279 690 310Q721 330 775 321L784 299 773 258 754 244Z" fill="url(#scale)" stroke="none"/>
+        <path d="M726 247l13 20 14-21M698 306q38 16 77 9" class="goldline"/>
+        <path d="M706 290l64 5-1 9-65-5Z" fill="url(#gold)"/><rect x="737" y="293" width="14" height="10" rx="2" fill="#e8cf8d"/>
+        <path d="M755 313l18 28-9 29-23-6 6-27-24-15" fill="#263e42"/>
+        <path d="M746 359l-5 16q10 10 27 5q8-4-2-13" fill="#263638"/>
+        <path d="M745 373l18 5M713 374l18 1" class="goldline"/>
+        <!-- Small embroidered dragon on the chest. -->
+        <path d="M722 278q-10-17 1-21q12-3 11 7q-2 7-9 5q-9 5 1 12q8 5 15-5l8 3M725 258l-2-7M730 257l3-7M717 273l-7 1M727 284l-2 5M739 277l4-6" class="goldline"/>
+        <circle cx="728" cy="261" r="1.4" fill="#f8e6ad" stroke="none"/>
+        <!-- Neck, hair, imperial face and long beard. -->
+        <path d="M728 237v15l12 8 14-13-3-15" fill="#d7ab7e"/>
+        <path d="M715 217q-2-25 23-27q27 2 26 28l-6 26-40-4Z" fill="#293d3c"/>
+        <path d="M724 208q15-10 29 2l4 20-7 15-20-1-10-15Z" fill="#e0b98a"/>
+        <path d="M725 216l9-2M743 214l9 3" stroke-width="2.5"/>
+        <path d="M728 221h4M745 221h4M739 221l-2 8 6 1" class="fine"/>
+        <path d="M727 232q5-5 12 1q7-5 15 0l-6 4-9-1-9 2Z" fill="#2c3f3c" stroke="none"/>
+        <path d="M725 234q13 15 29-1l-4 22-13 16-11-19Z" fill="#2a3c39"/>
+        <path d="M732 242l4 18M742 241l-3 20M749 240l-6 15" class="fine" style="stroke:#7c8061;stroke-width:.8"/>
+        <!-- Twelve strings of beads hang from the ceremonial crown. -->
+        <path d="M719 200l1-21 35-1 6 23" fill="#263a39"/><path d="M713 198l50 1" stroke="#bd9a55" stroke-width="4"/>
+        <path d="M699 176l56-9 33 13-59 11Z" fill="#304642"/><path d="M699 176v7l29 13 60-10v-6l-59 11Z" fill="url(#gold)"/>
+        <g class="beads" stroke="#d2b472" stroke-width="1.2" fill="#e5ce8c">
+          <path d="M702 183v24M707 185v25M712 187v25M717 189v26M722 191v26M727 193v26M735 194v25M744 192v25M753 191v25M762 189v25M771 188v25M781 186v25"/>
+          <g stroke="none"><circle cx="702" cy="199" r="2"/><circle cx="702" cy="207" r="2.5"/><circle cx="707" cy="202" r="2"/><circle cx="707" cy="210" r="2.5"/><circle cx="712" cy="204" r="2"/><circle cx="712" cy="212" r="2.5"/><circle cx="717" cy="207" r="2"/><circle cx="717" cy="215" r="2.5"/><circle cx="722" cy="209" r="2"/><circle cx="722" cy="217" r="2.5"/><circle cx="727" cy="211" r="2"/><circle cx="727" cy="219" r="2.5"/><circle cx="735" cy="211" r="2"/><circle cx="735" cy="219" r="2.5"/><circle cx="744" cy="209" r="2"/><circle cx="744" cy="217" r="2.5"/><circle cx="753" cy="208" r="2"/><circle cx="753" cy="216" r="2.5"/><circle cx="762" cy="206" r="2"/><circle cx="762" cy="214" r="2.5"/><circle cx="771" cy="205" r="2"/><circle cx="771" cy="213" r="2.5"/><circle cx="781" cy="203" r="2"/><circle cx="781" cy="211" r="2.5"/></g>
+        </g>
+        <!-- Arm reaches a real screw in a bronze workpiece strapped to the saddle. -->
+        <path d="M762 260q14 1 21 20l31 5-3 20-47-7-13-20" fill="url(#robe)"/>
+        <path d="M803 284l-2 19 10 2 4-20Z" fill="url(#gold)"/>
+        <path d="M813 289l16-1q8 4 3 10l-19 3" fill="#e3b98b"/>
+        <path d="M782 342l12-31 63 1 20 28-8 16-77 1Z" fill="#ac824a"/>
+        <path d="M794 311l19-10 60 8-16 13-63-1Z" fill="#e2bf77"/><path d="M857 322l16-13 4 31-20 16Z" fill="#936e43"/>
+        <path d="M803 331h42v17h-42Z" fill="#5e786b" stroke-width="1"/>
+        <path d="M809 335h9v9h-9ZM824 335h15v9h-15Z" fill="none" stroke="#d7b777" stroke-width="1"/>
+        <circle cx="798" cy="326" r="2" fill="#e9d29c" stroke="none"/><circle cx="849" cy="326" r="2" fill="#e9d29c" stroke="none"/>
+        <path d="M800 353l4 25M857 353l-4 21" fill="none" stroke="#a3553e" stroke-width="5"/>
+        <g class="drill">
+          <use href="#screw" x="846" y="311"/>
+          <path d="M842 282h8v24h-8Z" fill="#8c9c90" stroke-width="1"/><path d="M842 287l8 3-8 4 8 4-8 4" fill="none" stroke="#e4e6cf" stroke-width="1.4"/>
+          <path d="M822 257h35q6 0 6 7v17h-39l-9-9Z" fill="#bd8e48"/><path d="M819 261h36v12h-36Z" fill="#e3bd6b" stroke="none"/>
+          <path d="M838 279v16l-15 3-2-21" fill="#324d4b"/><path d="M824 295l15-1 2 9-21 2-1-7Z" fill="#344b45"/>
+          <path d="M857 259v20M851 263v8M846 263v8M841 263v8" stroke="#796344" stroke-width="2"/>
+          <path d="M821 285q8-3 10 2l-1 9-11 1" fill="#e3b98b"/>
+          <circle cx="859" cy="274" r="2" fill="#e6ead1" stroke="none"/>
+        </g>
+        <g class="spark" fill="none" stroke="#be8242" stroke-width="2"><path d="M858 304l8-6M861 312l10 1M836 307l-7-5"/></g>
+        <g class="spark second" fill="#f5d48b" stroke="none"><path d="M869 294l2 4 4 1-4 2-2 4-1-4-4-2 4-1Z"/><circle cx="831" cy="300" r="2"/></g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Foreground vapour drifts independently for depth. -->
+  <g class="clouds-front" opacity=".65"><use href="#cloud" transform="translate(-180 830) scale(1.8)"/><use href="#cloud" transform="translate(1160 860) scale(1.4)"/><use href="#cloud" transform="translate(1260 830) scale(1.8)"/><use href="#cloud" transform="translate(2600 860) scale(1.4)"/></g>
+  <path d="M66 930H850" stroke="#688279" stroke-opacity=".3"/>
+  <g fill="#57746c"><text x="66" y="956" font-family="sans-serif" font-size="10" letter-spacing="3">FLIGHT NO. 072 / 飞行中，照常开工。</text><text x="66" y="978" font-size="10" letter-spacing="1" opacity=".65">悟空掌舵 · 鹈鹕蹬车 · 白熊托驾 · 始皇赶工</text></g>
+  <rect width="1440" height="1000" fill="url(#grain)" class="paper"/>
+  <rect x="17" y="17" width="1406" height="966" rx="1" stroke="#5d7b7333" fill="none"/>
+</svg>
+<div class="controls"><button id="toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ 暂停飞行</button></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var scene = document.getElementById('scene');
+  var toggle = document.getElementById('toggle');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var paused = reduced.matches;
+  var elapsed = 0;
+  var previous = null;
+  var ids = ['leg-back', 'leg-front-outline', 'leg-front', 'crank', 'foot-front', 'pedal-front', 'pedal-back'];
+  var parts = {};
+  ids.forEach(function (id) { parts[id] = document.getElementById(id); });
+  function setPath(id, value) { parts[id].setAttribute('d', value); }
+  function drawPedals(time) {
+    var angle = time * Math.PI * 2 / 1800;
+    var x = 754 + Math.cos(angle) * 27;
+    var y = 669 + Math.sin(angle) * 27;
+    var bx = 1508 - x;
+    var by = 1338 - y;
+    // Articulated legs keep both webbed feet attached to opposite pedals.
+    var front = 'M755 557Q' + (799 + Math.cos(angle) * 9) + ' 606 ' + x + ' ' + y;
+    setPath('leg-front', front);
+    setPath('leg-front-outline', front);
+    setPath('leg-back', 'M720 550Q' + (696 - Math.cos(angle) * 8) + ' 605 ' + bx + ' ' + by);
+    setPath('crank', 'M' + bx + ' ' + by + 'L' + x + ' ' + y);
+    setPath('foot-front', 'M' + (x - 7) + ' ' + (y - 1) + 'l21 0-5-6');
+    setPath('pedal-front', 'M' + (x - 10) + ' ' + (y + 5) + 'h25');
+    setPath('pedal-back', 'M' + (bx - 10) + ' ' + (by + 5) + 'h23');
+  }
+  function updateState() {
+    scene.classList.toggle('paused', paused);
+    toggle.textContent = paused ? '▷ 继续飞行' : 'Ⅱ 暂停飞行';
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.setAttribute('aria-label', paused ? '播放动画' : '暂停动画');
+  }
+  toggle.addEventListener('click', function () {
+    paused = !paused;
+    // An explicit play action also overrides the initial reduced-motion default.
+    if (!paused && reduced.matches) {
+      scene.querySelectorAll('*').forEach(function (node) { node.style.setProperty('animation-play-state', 'running', 'important'); });
+    } else {
+      scene.querySelectorAll('*').forEach(function (node) { node.style.removeProperty('animation-play-state'); });
+    }
+    updateState();
+  });
+  function frame(now) {
+    if (previous !== null && !paused && !document.hidden) elapsed += Math.min(now - previous, 60);
+    previous = now;
+    if (!paused) drawPedals(elapsed);
+    requestAnimationFrame(frame);
+  }
+  drawPedals(0);
+  updateState();
+  requestAnimationFrame(frame);
+}());
+</script>
+</body>
+</html>

@@ -2,11 +2,13 @@
 // 没有封面的新样例仍可直接运行。题库、样例与原始作品的数据契约不变。
 window.SAMPLE_PREVIEWS = {
   "s-atoll-minimax-m4": "assets/previews/s-atoll-minimax-m4.webp",
+  "s-tri-gpt-6-astra": "assets/previews/s-tri-gpt-6-astra.webp",
   "s-five-gpt-6-astra-fast-medium": "assets/previews/s-five-gpt-6-astra-fast-medium.webp",
   "s-five-gemini-4-argon-high": "assets/previews/s-five-gemini-4-argon-high.webp",
   "s-tri-longcat-2-5-preview": "assets/previews/s-tri-longcat-2-5-preview.webp",
   "s-tri-gemini-4-argon-high": "assets/previews/s-tri-gemini-4-argon-high.webp",
   "s-pb-gemini-4-argon-high": "assets/previews/s-pb-gemini-4-argon-high.webp",
+  "s-pb-step-5-preview": "assets/previews/step-5-preview-pelican.webp",
   "s-pb-muse-spark": "assets/previews/muse-spark-pelican.webp",
   "s-pb-mimo-2-5": "assets/previews/mimo-pelican.webp",
   "s-pb-qwen-3-7": "assets/previews/qwen-3-7-pelican.webp",
@@ -27,4 +29,5 @@ window.SAMPLE_PREVIEWS = {
   "s-tri-gemini-3-8-flash": "assets/previews/gemini-trilogy.webp",
   "s-tri-sol-medium": "assets/previews/sol-medium-trilogy.webp",
   "s-tri-cat-jam": "assets/previews/s-tri-cat-jam.webp",
+  "s-atoll-claude-opus-5-5": "assets/previews/s-atoll-claude-opus-5-5.webp"
 };
